@@ -1,0 +1,66 @@
+---
+import SectionHeading from "../../../shared/ui/SectionHeading.astro";
+import ProductCard from "./ProductCard.astro";
+import { createGetProducts } from "../application/GetProducts";
+import { LocalProductRepository } from "../infrastructure/LocalProductRepository";
+const getProducts = createGetProducts(new LocalProductRepository());
+const products = await getProducts.execute();
+const filters = [
+  { label:"Todas", value:"todas" }, { label:"Semanales", value:"semanal" },
+  { label:"Diarias", value:"diaria" }, { label:"Estudiantes", value:"estudiante" },
+  { label:"Mensuales", value:"mensual" }, { label:"Metas", value:"metas" }
+];
+---
+<section class="section collection" id="agendas">
+  <div class="container">
+    <SectionHeading eyebrow="Colección" title="Elige tu agenda favorita" description="Desliza el carrusel y descubre los diseños disponibles en nuestra tienda de Etsy." />
+    <div class="filters" role="group" aria-label="Filtrar agendas">
+      {filters.map((filter, index) => <button class:list={["filter", { "is-active": index === 0 }]} type="button" data-filter={filter.value} aria-pressed={index === 0}>{filter.label}</button>)}
+    </div>
+    <div class="collection__controls">
+      <button class="carousel-arrow" type="button" data-scroll="-1" aria-label="Ver agendas anteriores">‹</button>
+      <div class="product-track" id="product-track">
+        {products.map((product, index) => <div class="product-track__item"><ProductCard product={product} index={index} /></div>)}
+      </div>
+      <button class="carousel-arrow" type="button" data-scroll="1" aria-label="Ver más agendas">›</button>
+    </div>
+    <div class="collection__pagination" aria-hidden="true"><span>01 / 06</span><div class="swatches"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  </div>
+</section>
+<script>
+  const track = document.querySelector<HTMLElement>("#product-track");
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  const cards = document.querySelectorAll<HTMLElement>("[data-product-card]");
+  filterButtons.forEach((button) => button.addEventListener("click", () => {
+    const selected = button.dataset.filter;
+    filterButtons.forEach((item) => {
+      const active = item === button;
+      item.classList.toggle("is-active", active);
+      item.setAttribute("aria-pressed", String(active));
+    });
+    cards.forEach((card) => {
+      card.closest(".product-track__item")?.toggleAttribute("hidden", selected !== "todas" && card.dataset.category !== selected);
+    });
+    track?.scrollTo({ left: 0, behavior: "smooth" });
+  }));
+  document.querySelectorAll<HTMLButtonElement>("[data-scroll]").forEach((button) => button.addEventListener("click", () => {
+    track?.scrollBy({ left: Number(button.dataset.scroll) * (track.clientWidth * .82), behavior: "smooth" });
+  }));
+</script>
+<style>
+  .collection { background:linear-gradient(180deg,#f7edff 0%,#fbf5ff 100%); }
+  .filters { display:flex; justify-content:center; flex-wrap:wrap; gap:.55rem; margin:0 auto 1.5rem; }
+  .filter { border:1px solid #e8d9f0; border-radius:99px; padding:.42rem 1rem; background:white; color:#695477; font-size:.66rem; font-weight:900; cursor:pointer; }
+  .filter.is-active { border-color:var(--purple); background:var(--purple); color:white; }
+  .collection__controls { display:grid; grid-template-columns:2.4rem minmax(0,1fr) 2.4rem; align-items:center; gap:.6rem; }
+  .product-track { display:grid; grid-auto-columns:minmax(0,1fr); grid-auto-flow:column; gap:1.2rem; overflow-x:auto; padding:1rem .4rem 1.5rem; scroll-snap-type:x mandatory; scrollbar-width:none; }
+  .product-track::-webkit-scrollbar { display:none; }
+  .product-track__item { min-width:0; scroll-snap-align:center; }
+  .product-track__item[hidden] { display:none; }
+  .carousel-arrow { width:2.3rem; height:2.3rem; border:1px solid #e5d5ed; border-radius:50%; background:white; color:var(--purple); font-size:1.7rem; line-height:1; cursor:pointer; box-shadow:0 3px 8px #4c32651c; }
+  .collection__pagination { display:flex; flex-direction:column; align-items:center; gap:.5rem; color:var(--purple); font-size:.65rem; font-weight:900; }
+  .swatches { display:flex; gap:.6rem; }.swatches i { display:block; width:2.2rem; height:1.6rem; border:2px solid white; border-radius:.25rem; background:#f68fb9; box-shadow:0 2px 5px #4c326522; }.swatches i:nth-child(2){background:#72d7c6}.swatches i:nth-child(3){background:#ffdc78}.swatches i:nth-child(4){background:#a980c9}.swatches i:nth-child(5){background:#ff9b9e}.swatches i:nth-child(6){background:#c9a8e8}
+  @media(min-width:1000px) { .product-track { grid-auto-columns:calc((100% - 2.4rem)/3); } }
+  @media(min-width:600px) and (max-width:999px) { .product-track { grid-auto-columns:calc((100% - 1.2rem)/2); } }
+  @media(max-width:599px) { .collection__controls { grid-template-columns:1.8rem minmax(0,1fr) 1.8rem; gap:.25rem; }.product-track { grid-auto-columns:85%; gap:.8rem; }.carousel-arrow { width:1.8rem; height:1.8rem; font-size:1.3rem; } }
+</style>

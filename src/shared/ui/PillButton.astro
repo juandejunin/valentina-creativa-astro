@@ -1,0 +1,14 @@
+---
+interface Props { href: string; variant?: "primary" | "outline" | "light"; external?: boolean; }
+const { href, variant = "primary", external = false } = Astro.props;
+---
+<a class={`pill-button pill-button--${variant}`} href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}>
+  <slot /> <span aria-hidden="true">→</span>
+</a>
+<style>
+  .pill-button { display:inline-flex; align-items:center; justify-content:center; gap:.7rem; min-height:2.75rem; padding:.75rem 1.35rem; border:1.5px solid transparent; border-radius:999px; font-size:.76rem; font-weight:900; text-decoration:none; transition:transform .2s,box-shadow .2s; }
+  .pill-button:hover { transform:translateY(-2px); box-shadow:0 7px 18px #3e225022; }
+  .pill-button--primary { background:var(--yellow); color:#34233f; box-shadow:0 4px 0 #e7ae24; }
+  .pill-button--outline { border-color:#8652a7; color:#714196; background:#fff9; }
+  .pill-button--light { background:white; color:#70409a; }
+</style>

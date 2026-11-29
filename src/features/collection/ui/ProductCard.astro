@@ -1,0 +1,39 @@
+---
+import type { Product } from "../domain/Product";
+import { siteConfig } from "../../../app/config/site";
+import PillButton from "../../../shared/ui/PillButton.astro";
+interface Props { product: Product; index?: number; }
+const { product, index = 0 } = Astro.props;
+const link = product.etsyUrl || siteConfig.etsyUrl;
+---
+<article class={`product-card product-card--${product.color}`} data-product-card data-category={product.category}>
+  {product.badge && <span class="product-card__badge">{product.badge}</span>}
+  <div class="product-art" aria-hidden="true">
+    <span class="product-art__rings"></span>
+    <span class="product-art__brand">vc</span>
+    <span class="product-art__label">{product.name}</span>
+    <span class="product-art__heart">♥</span>
+  </div>
+  <div class="product-card__body">
+    <h3>{product.name}</h3>
+    <p>{product.description}</p>
+    <PillButton href={link} external>Ver en Etsy</PillButton>
+  </div>
+</article>
+<style>
+  .product-card { position:relative; min-width:0; padding:.8rem; border:1px solid #f0e5f0; border-radius:var(--radius-card); background:white; box-shadow:var(--shadow-card); transition:transform .25s; }
+  .product-card:hover { transform:translateY(-5px); }
+  .product-card__badge { position:absolute; z-index:2; top:1.1rem; left:1.1rem; padding:.28rem .7rem; border-radius:99px; background:#f47eae; color:white; font-size:.58rem; font-weight:900; }
+  .product-card:nth-child(2) .product-card__badge { background:var(--purple); }
+  .product-art { position:relative; display:grid; place-items:center; min-height:12.5rem; overflow:hidden; border-radius:1rem; background:var(--product-bg); box-shadow:inset 0 0 0 6px #fff; }
+  .product-art:before { content:""; position:absolute; inset:12%; border:1px dashed #ffffffb8; border-radius:.5rem; }
+  .product-art__rings { position:absolute; left:5%; top:13%; bottom:13%; width:7px; background:repeating-linear-gradient(to bottom,#9c7aa2 0 3px,transparent 3px 13px); }
+  .product-art__brand { display:grid; place-items:center; width:5rem; height:3.5rem; border-radius:.6rem; background:#ffffffd9; color:#e65d9c; font:900 2rem var(--font-display); }
+  .product-art__label { position:absolute; top:67%; max-width:80%; padding:.35rem .75rem; border-radius:99px; background:#fff; color:#574269; font-size:.62rem; font-weight:900; text-align:center; }
+  .product-art__heart { position:absolute; right:10%; bottom:9%; color:white; }
+  .product-card--pink { --product-bg:#f68fb9; }.product-card--mint { --product-bg:#72d7c6; }.product-card--yellow { --product-bg:#ffdc78; }.product-card--purple { --product-bg:#a980c9; }.product-card--coral { --product-bg:#ff9b9e; }.product-card--lilac { --product-bg:#c9a8e8; }
+  .product-card__body { padding:.8rem .35rem .25rem; }
+  h3 { margin:0; font:900 1.05rem var(--font-display); }
+  p { min-height:3.6rem; margin:.35rem 0 .8rem; color:var(--muted); font-size:.72rem; line-height:1.45; }
+  :global(.pill-button) { width:100%; min-height:2.25rem; padding:.5rem .8rem; font-size:.68rem; }
+</style>

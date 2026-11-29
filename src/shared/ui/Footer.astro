@@ -1,0 +1,28 @@
+---
+import Logo from "./Logo.astro";
+import { siteConfig } from "../../app/config/site";
+---
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <Logo />
+      <p>Agendas creativas para organizar tu vida con color.</p>
+    </div>
+    <div><h3>Navegación</h3><a href="#inicio">Inicio</a><a href="#agendas">Agendas</a><a href="#beneficios">Beneficios</a><a href="#como-comprar">Cómo comprar</a><a href="#redes">Redes</a></div>
+    <div><h3>Síguenos</h3><a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer">Instagram</a><a href={siteConfig.social.tiktok} target="_blank" rel="noopener noreferrer">TikTok</a><a href={siteConfig.social.pinterest} target="_blank" rel="noopener noreferrer">Pinterest</a><a href={siteConfig.social.facebook} target="_blank" rel="noopener noreferrer">Facebook</a></div>
+    <div><h3>Nuestra tienda</h3><p>Encuentra todas las agendas y compra de forma segura en Etsy.</p><a class="footer-etsy" href={siteConfig.etsyUrl} target="_blank" rel="noopener noreferrer">Ir a Etsy →</a></div>
+  </div>
+  <div class="container copyright"><span>© {new Date().getFullYear()} Valentina Creativa. Todos los derechos reservados.</span><span>Hecho con ♥</span></div>
+</footer>
+<style>
+  .footer { padding:3.5rem 0 1.2rem; background:#28143c; color:#fff; }
+  .footer-grid { display:grid; grid-template-columns:1.5fr 1fr 1fr 1.2fr; gap:2.5rem; padding-bottom:2.5rem; }
+  .footer-brand p,.footer-grid p { max-width:15rem; color:#d8c8e3; font-size:.78rem; }
+  .footer-grid h3 { margin:0 0 .8rem; color:#ffd2e6; font:800 1rem var(--font-display); }
+  .footer-grid > div:not(:first-child) { display:flex; flex-direction:column; align-items:flex-start; }
+  .footer-grid a:not(.footer-etsy) { color:#e9dff0; font-size:.78rem; text-decoration:none; line-height:1.9; }
+  .footer-etsy { display:inline-block; padding:.55rem 1.2rem; border-radius:99px; background:var(--yellow); color:var(--ink); font-size:.75rem; font-weight:900; text-decoration:none; }
+  .copyright { display:flex; justify-content:space-between; gap:1rem; padding-top:1rem; border-top:1px solid #ffffff20; color:#c7b5d4; font-size:.65rem; }
+  @media(max-width:700px) { .footer-grid { grid-template-columns:1fr 1fr; gap:1.7rem; } }
+  @media(max-width:430px) { .footer-grid { grid-template-columns:1fr 1fr; } .copyright { flex-direction:column; } }
+</style>

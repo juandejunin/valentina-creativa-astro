@@ -1,0 +1,34 @@
+---
+import SectionHeading from "../../../shared/ui/SectionHeading.astro";
+import { siteConfig } from "../../../app/config/site";
+const networks = [
+  { name:"Instagram", handle:"@valentinacreativa", icon:"◎", url:siteConfig.social.instagram, color:"pink" },
+  { name:"TikTok", handle:"@valentinacreativa", icon:"♪", url:siteConfig.social.tiktok, color:"mint" },
+  { name:"Pinterest", handle:"@valentinacreativa", icon:"P", url:siteConfig.social.pinterest, color:"yellow" },
+  { name:"Facebook", handle:"@valentinacreativa", icon:"f", url:siteConfig.social.facebook, color:"purple" }
+];
+---
+<section class="section social" id="redes">
+  <div class="wave-top"></div>
+  <div class="container">
+    <SectionHeading eyebrow="Síguenos" title="Encuéntranos en redes sociales" description="Novedades, ideas para organizarte y adelantos de nuevos diseños." />
+    <div class="social-grid">
+      {networks.map((network) => <article class={`social-card social-card--${network.color}`}>
+        <span class="social-card__icon" aria-hidden="true">{network.icon}</span>
+        <h3>{network.name}</h3><p>{network.handle}</p>
+        <a href={network.url} target="_blank" rel="noopener noreferrer" aria-label={`Seguir a Valentina Creativa en ${network.name}`}>Seguir</a>
+      </article>)}
+    </div>
+  </div>
+</section>
+<style>
+  .social { --wave-color:var(--purple); padding-top:6rem; background:var(--purple); color:white; }
+  .social :global(.eyebrow) { color:#f7cce3; }.social :global(h2) { color:white; }.social :global(.section-heading__description) { color:#e2d4eb; }
+  .social-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.2rem; }
+  .social-card { display:flex; flex-direction:column; align-items:center; padding:1.3rem .8rem; border-radius:1rem; background:white; color:var(--ink); box-shadow:0 8px 18px #2c16483d; text-align:center; }
+  .social-card__icon { display:grid; place-items:center; width:2.8rem; height:2.8rem; border-radius:50%; background:var(--accent); color:white; font:900 1.4rem var(--font-display); }
+  .social-card h3 { margin:.5rem 0 0; font:900 1rem var(--font-display); }.social-card p { min-height:0; margin:.1rem 0 .6rem; color:var(--muted); font-size:.65rem; }
+  .social-card a { padding:.35rem 1rem; border-radius:99px; background:var(--purple-soft); color:var(--purple); font-size:.65rem; font-weight:900; text-decoration:none; }
+  .social-card--pink { --accent:var(--pink); }.social-card--mint { --accent:var(--mint); }.social-card--yellow { --accent:#e7b72b; }.social-card--purple { --accent:#9d6ec0; }
+  @media(max-width:700px) { .social-grid { grid-template-columns:repeat(2,1fr); } }
+</style>

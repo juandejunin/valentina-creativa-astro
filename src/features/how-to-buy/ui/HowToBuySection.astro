@@ -1,0 +1,31 @@
+---
+import SectionHeading from "../../../shared/ui/SectionHeading.astro";
+import PillButton from "../../../shared/ui/PillButton.astro";
+import { siteConfig } from "../../../app/config/site";
+const steps = [
+  { number:"1", title:"Elige tu agenda", text:"Explora el carrusel y descubre el diseño que más te guste." },
+  { number:"2", title:"Ve a nuestra tienda", text:"Haz clic en el botón y te llevamos directo a nuestra tienda en Etsy." },
+  { number:"3", title:"Recíbela y organízate", text:"Completa tu compra de forma segura y empieza a planear con estilo." }
+];
+---
+<section class="section how-to" id="como-comprar">
+  <div class="container">
+    <SectionHeading eyebrow="Cómo comprar" title="Comprar es muy fácil" description="En tres pasos tienes tu agenda favorita." />
+    <div class="steps">
+      {steps.map((step) => <article class="step"><span class="step__number">{step.number}</span><h3>{step.title}</h3><p>{step.text}</p></article>)}
+    </div>
+    <div class="how-to__action"><PillButton href={siteConfig.etsyUrl} external>Ir a nuestra tienda en Etsy</PillButton></div>
+  </div>
+</section>
+<style>
+  .how-to { background:var(--yellow-soft); }
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+  .step { position:relative; min-height:9rem; padding:2rem 1.3rem 1.2rem; border:1px solid #f1e7ef; border-radius:1.2rem; background:white; box-shadow:var(--shadow-card); text-align:center; }
+  .step:not(:last-child):after { content:"➜"; position:absolute; top:43%; right:-1.3rem; z-index:2; display:grid; place-items:center; width:2rem; height:2rem; border-radius:50%; background:var(--yellow); color:var(--purple); }
+  .step__number { position:absolute; top:-.85rem; left:calc(50% - 1.15rem); display:grid; place-items:center; width:2.3rem; height:2.3rem; border:3px solid white; border-radius:50%; background:var(--pink); color:white; font:900 1rem var(--font-display); box-shadow:0 2px 6px #55365a30; }
+  .step:nth-child(2) .step__number { background:var(--yellow); color:var(--ink); }.step:nth-child(3) .step__number { background:var(--mint); color:var(--ink); }
+  .step h3 { margin:.4rem 0 .25rem; font:900 1.1rem var(--font-display); }
+  .step p { max-width:17rem; min-height:0; margin:0 auto; color:var(--muted); font-size:.72rem; }
+  .how-to__action { display:flex; justify-content:center; margin-top:1.6rem; }
+  @media(max-width:700px) { .steps { grid-template-columns:1fr; gap:1.6rem; }.step:not(:last-child):after { content:"↓"; top:auto; right:calc(50% - 1rem); bottom:-1.45rem; } }
+</style>

@@ -1,0 +1,71 @@
+---
+import { siteConfig } from "../../../app/config/site";
+import PillButton from "../../../shared/ui/PillButton.astro";
+---
+<section class="hero" id="inicio">
+  <div class="hero__spark hero__spark--one">✦</div><div class="hero__spark hero__spark--two">✧</div>
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <p class="hero__badge"><span>♥</span> Agendas hechas con mucho amor</p>
+      <img
+  class="hero__logo"
+  src="/assets/valentina-creativa-hero.png"
+  alt="Valentina Creativa"
+  width="2048"
+  height="683"
+  fetchpriority="high"
+  decoding="async"
+/>
+      <h1>Agendas llenas de <span>color</span> para organizar tus días con estilo</h1>
+      <p class="hero__text">Diseñamos agendas y planners llenos de personalidad. Explora la colección y cómprala fácil y seguro en nuestra tienda de Etsy.</p>
+      <div class="hero__actions">
+        <PillButton href={siteConfig.etsyUrl} external>Comprar en Etsy</PillButton>
+        <PillButton href="#agendas" variant="outline">Ver las agendas</PillButton>
+      </div>
+      <div class="hero__trust"><span>✦ Diseños originales</span><span>♡ Compra segura</span><span>✿ Hechas con cariño</span></div>
+    </div>
+    <div class="hero-art" aria-label="Composición ilustrada de agendas y planners" role="img">
+      <div class="hero-art__sun"></div><div class="hero-art__flower">✿</div>
+      <div class="notebook notebook--pink"><span class="rings"></span><b>Valentina<br/>Creativa</b><small>Agenda Semanal</small><i>♥</i></div>
+      <div class="notebook notebook--yellow"><span class="rings"></span><b>vc</b><small>Agenda Estudiante</small><i>✦</i></div>
+      <div class="notebook notebook--mint"><span class="rings"></span><b>vc</b><small>Planner Diario<br/>Corona</small><i>✿</i></div>
+      <span class="hero-art__caption">Organiza tus días con color</span>
+    </div>
+  </div>
+</section>
+<style>
+  .hero { position:relative; overflow:hidden; padding:3.5rem 0 3rem; background:linear-gradient(110deg,#fff0f7 0%,#fff5fb 48%,#e7fbf6 100%); }
+  .hero:after { content:""; position:absolute; width:110%; height:5rem; bottom:-3.8rem; left:-5%; border-radius:50%; background:var(--paper); }
+  .hero__grid { display:grid; grid-template-columns:1fr 1.08fr; align-items:center; gap:2rem; min-height:28rem; }
+  .hero__badge { display:inline-flex; gap:.45rem; align-items:center; padding:.35rem .85rem; margin:0 0 1rem; border:1px solid #f4b7d1; border-radius:99px; background:#fff9; color:#8d5479; font-size:.68rem; font-weight:900; }
+  .hero__badge span { color:var(--pink-deep); }
+  .hero__logo {
+  display: block;
+  width: min(100%, 34rem);
+  height: auto;
+  margin-bottom: 1rem;
+  object-fit: contain;
+}
+  h1 { max-width:34rem; margin:1.4rem 0 .7rem; font:900 clamp(1.8rem,3vw,2.75rem)/.99 var(--font-display); letter-spacing:-.025em; }
+  h1 span { color:var(--pink-deep); }
+  .hero__text { max-width:28rem; color:#6f6176; font-size:.88rem; }
+  .hero__actions { display:flex; flex-wrap:wrap; gap:.8rem; margin:1.4rem 0; }
+  .hero__trust { display:flex; flex-wrap:wrap; gap:1rem; color:#806b8a; font-size:.62rem; font-weight:800; }
+  .hero-art { position:relative; min-height:25rem; border-radius:48% 52% 43% 57%; background:radial-gradient(ellipse at 50% 50%,#c9f5ed 0 45%,transparent 46%); }
+  .hero-art__sun { position:absolute; width:8rem; aspect-ratio:1; right:3%; top:1%; border-radius:50%; background:#ffe17a; }
+  .hero-art__flower { position:absolute; top:5%; left:4%; color:#f3a5ce; font-size:3.5rem; }
+  .notebook { position:absolute; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.7rem; width:45%; height:67%; border:7px solid #fff; border-radius:1rem; box-shadow:0 14px 28px #53376535; transform:rotate(-9deg); }
+  .notebook:before { content:""; position:absolute; inset:12% 8%; border:1px dashed #ffffffbb; border-radius:.6rem; }
+  .notebook b { z-index:1; display:grid; place-items:center; width:5.5rem; height:4rem; border-radius:.5rem; background:#fff9; color:#e35d9e; font:900 1.6rem var(--font-display); }
+  .notebook small { z-index:1; padding:.35rem .65rem; border-radius:99px; background:white; color:#5c426d; font-size:.7rem; font-weight:900; text-align:center; }
+  .notebook i { position:absolute; bottom:9%; right:12%; color:white; font-size:1.3rem; font-style:normal; }
+  .notebook--pink { left:2%; top:18%; background:#f78fba; }
+  .notebook--yellow { right:0; top:8%; background:#ffdc72; transform:rotate(9deg); }
+  .notebook--mint { z-index:2; width:48%; height:72%; left:29%; top:20%; background:#73d8c8; transform:rotate(2deg); }
+  .rings { position:absolute; left:-.75rem; top:8%; bottom:8%; width:.6rem; background:repeating-linear-gradient(to bottom,#8d648d 0 3px,transparent 3px 15px); }
+  .hero-art__caption { position:absolute; z-index:3; bottom:0; left:27%; padding:.55rem 1.2rem; border-radius:99px; background:var(--yellow); font-size:.7rem; font-weight:900; transform:rotate(-3deg); }
+  .hero__spark { position:absolute; color:#f4c64d; font-size:2rem; }
+  .hero__spark--one { top:10%; right:4%; }.hero__spark--two { bottom:14%; left:47%; }
+  @media(max-width:800px) { .hero__grid { grid-template-columns:1fr; } .hero__copy { text-align:center; } .hero__wordmark em { margin-left:0; } .hero__text { margin-inline:auto; } .hero__actions,.hero__trust { justify-content:center; } .hero-art { width:min(100%,34rem); margin:0 auto; min-height:22rem; } }
+  @media(max-width:440px) { .hero { padding-top:2.5rem; } .hero-art { min-height:17rem; } .notebook { border-width:4px; } .notebook b { width:4rem; height:3rem; font-size:1.2rem; } .notebook small { font-size:.55rem; } }
+</style>

@@ -1,0 +1,12 @@
+@import "./tokens.css";
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:5rem; }
+body { margin:0; color:var(--ink); background:var(--paper); font-family:var(--font-body); line-height:1.55; }
+button, a { font:inherit; }
+a { color:inherit; }
+img { max-width:100%; display:block; }
+.container { width:min(calc(100% - 2.5rem),var(--content)); margin-inline:auto; }
+.section { position:relative; padding:5.5rem 0; overflow:hidden; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.wave-top { position:absolute; inset:0 0 auto; height:1.1rem; background:radial-gradient(1rem .7rem at 1rem 0,transparent 98%,var(--wave-color) 100%) repeat-x; background-size:2rem 1.1rem; }
+@media (max-width:700px) { .section { padding:4rem 0; } .container { width:min(calc(100% - 1.5rem),var(--content)); } }

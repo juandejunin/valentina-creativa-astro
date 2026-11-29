@@ -1,0 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --pink: #f47eae;
+  --pink-soft: #fff0f7;
+  --pink-deep: #e85c9b;
+  --mint: #73d8c8;
+  --mint-soft: #e1fbf5;
+  --yellow: #ffd12f;
+  --yellow-soft: #fff7cf;
+  --purple: #75449b;
+  --purple-deep: #512d79;
+  --purple-soft: #f5eaff;
+  --ink: #332342;
+  --muted: #796c83;
+  --paper: #fffafd;
+  --font-display: "Baloo 2", "Trebuchet MS", sans-serif;
+  --font-body: "Nunito", Arial, sans-serif;
+  --radius-card: 1.35rem;
+  --shadow-card: 0 10px 24px rgba(67, 38, 84, .15), 0 2px 7px rgba(67, 38, 84, .08);
+  --content: 1180px;
+}

@@ -1,0 +1,57 @@
+---
+import Logo from "./Logo.astro";
+import { siteConfig } from "../../app/config/site";
+const links = [
+  { label: "Inicio", href: "#inicio" },
+  { label: "Agendas", href: "#agendas" },
+  { label: "Beneficios", href: "#beneficios" },
+  { label: "Cómo comprar", href: "#como-comprar" },
+  { label: "Redes", href: "#redes" }
+];
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <Logo compact />
+    <nav aria-label="Navegación principal">
+      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+    <a class="etsy-link" href={siteConfig.etsyUrl} target="_blank" rel="noopener noreferrer">Ir a Etsy <span>→</span></a>
+    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-nav">☰</button>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Navegación móvil" hidden>
+    {links.map((link) => <a href={link.href}>{link.label}</a>)}
+    <a href={siteConfig.etsyUrl} target="_blank" rel="noopener noreferrer">Ir a Etsy →</a>
+  </nav>
+</header>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  const mobileNav = document.querySelector<HTMLElement>("#mobile-nav");
+  toggle?.addEventListener("click", () => {
+    const expanded = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!expanded));
+    toggle.setAttribute("aria-label", expanded ? "Abrir menú" : "Cerrar menú");
+    if (mobileNav) mobileNav.hidden = expanded;
+  });
+  mobileNav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+    mobileNav.hidden = true;
+    toggle?.setAttribute("aria-expanded", "false");
+  }));
+</script>
+<style>
+  .site-header { position:sticky; z-index:20; top:0; background:#fffdfdE8; backdrop-filter:blur(14px); border-bottom:1px solid #f4e5f1; }
+  .header-inner { min-height:4.4rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+  nav { display:flex; align-items:center; gap:clamp(.8rem,2.2vw,2rem); }
+  nav a { color:#66566e; font-size:.72rem; font-weight:900; text-decoration:none; }
+  nav a:hover { color:var(--pink-deep); }
+  .etsy-link { padding:.55rem 1.25rem; border-radius:99px; background:var(--yellow); color:var(--ink); font-size:.7rem; font-weight:900; text-decoration:none; box-shadow:0 3px 0 #e8b527; }
+  .etsy-link span { margin-left:.5rem; }
+  .menu-toggle,.mobile-nav { display:none; }
+  @media(max-width:760px) {
+    .header-inner > nav { display:none; }
+    .menu-toggle { display:block; border:0; background:var(--pink-soft); color:var(--purple); border-radius:50%; width:2.5rem; height:2.5rem; font-size:1.1rem; }
+    .header-inner .etsy-link { margin-left:auto; }
+    .mobile-nav:not([hidden]) { display:flex; flex-direction:column; align-items:stretch; gap:0; padding:.5rem 1.25rem 1rem; background:white; }
+    .mobile-nav a { padding:.65rem 0; border-top:1px solid #f5eaf2; }
+  }
+  @media(max-width:390px) { .header-inner .etsy-link { padding:.5rem .8rem; } }
+</style>

@@ -1,0 +1,52 @@
+
+---
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+<a class="brand" href="/" aria-label="Valentina Creativa, inicio">
+  <img
+    class="brand__image"
+    src="/assets/valentina-creativa-isotipo.png"
+    alt="Valentina Creativa"
+    width="1536"
+    height="1024"
+  />
+  {!compact && (
+    <span class="brand__name">
+      Valentina
+      <small>Creativa</small>
+    </span>
+  )}
+</a>
+
+<style>
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    text-decoration: none;
+  }
+
+  .brand__image {
+    display: block;
+    width: 3.5rem;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .brand__name {
+    display: flex;
+    flex-direction: column;
+    color: #e45a9c;
+    font: 900 1.4rem/.9 var(--font-display);
+  }
+
+  .brand__name small {
+    color: #7541a0;
+    font-size: .78rem;
+    text-align: center;
+  }
+</style>

@@ -1,0 +1,27 @@
+---
+import PillButton from "../../../shared/ui/PillButton.astro";
+import { siteConfig } from "../../../app/config/site";
+---
+<section class="store-cta">
+  <div class="container">
+    <div class="store-cta__panel">
+      <div class="store-cta__copy">
+        <p class="eyebrow">Tu próxima agenda te espera</p>
+        <h2>¿Lista para organizar<br/>tu vida con estilo?</h2>
+        <p>Visita nuestra tienda en Etsy y elige la agenda que más combine contigo.</p>
+        <PillButton href={siteConfig.etsyUrl} external>Visitar la tienda en Etsy</PillButton>
+      </div>
+      <div class="store-cta__art" aria-hidden="true"><span>vc</span><i>✦</i><b>♥</b></div>
+    </div>
+  </div>
+</section>
+<style>
+  .store-cta { padding:3rem 0; background:var(--pink-soft); }
+  .store-cta__panel { position:relative; display:flex; align-items:center; justify-content:space-between; min-height:15rem; overflow:hidden; padding:2.5rem 3rem; border:2px dashed #fff; border-radius:1.5rem; outline:5px solid #f6a4c6; background:linear-gradient(110deg,#f58ab8,#f5a2c9); color:white; box-shadow:var(--shadow-card); }
+  .store-cta__copy { position:relative; z-index:2; max-width:32rem; }.store-cta .eyebrow { color:#fff3fa; }
+  .store-cta h2 { margin:.3rem 0; color:white; font:900 clamp(1.8rem,3.5vw,2.7rem)/.95 var(--font-display); text-shadow:0 2px 0 #d65b99; }
+  .store-cta p:not(.eyebrow) { max-width:27rem; margin:.5rem 0 1rem; font-size:.8rem; }
+  .store-cta__art { position:relative; display:grid; place-items:center; width:13rem; height:10rem; border-radius:45% 55% 48% 52%; background:#ffffff30; transform:rotate(-8deg); }
+  .store-cta__art span { color:#ffe15e; font:900 6rem var(--font-display); text-shadow:3px 4px 0 #a85ca8; }.store-cta__art i,.store-cta__art b { position:absolute; color:#fff; font-size:2rem; font-style:normal; }.store-cta__art i { top:0; right:0; }.store-cta__art b { bottom:0; left:0; }
+  @media(max-width:650px) { .store-cta__panel { padding:2rem 1.4rem; }.store-cta__art { position:absolute; right:-3rem; bottom:-3rem; opacity:.35; } }
+</style>
