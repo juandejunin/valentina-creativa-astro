@@ -1,0 +1,102 @@
+---
+const brand = "Valentina Creativa";
+---
+<div class="coming-soon">
+  <header class="topbar" aria-label="Valentina Creativa">
+    <a class="brand" href="/" aria-label="Valentina Creativa, inicio">
+      <img src="/assets/valentina-creativa-isotipo.png" alt="" width="1536" height="1024" />
+      <span>VALENTINA CREATIVA</span>
+    </a>
+    <span class="top-heart" aria-hidden="true">♡</span>
+  </header>
+
+  <main class="main-content">
+    <section class="hero" aria-labelledby="main-title">
+      <span class="spark spark-one" aria-hidden="true">✦</span>
+      <span class="spark spark-two" aria-hidden="true">✧</span>
+      <span class="doodle-heart" aria-hidden="true">♡</span>
+
+      <img class="wordmark" src="/assets/valentina-creativa-hero.png" alt={brand} width="2181" height="721" fetchpriority="high" />
+
+      <p class="eyebrow"><span>♥</span> Agendas hechas con mucho amor</p>
+      <h1 id="main-title">¡Estamos preparando<br /><em>algo bonito!</em></h1>
+      <p class="intro">Muy pronto podrás descubrir agendas llenas de color para organizar tus días con estilo.</p>
+
+      <div class="stationery" aria-label="Ilustración decorativa de agendas">
+        <span class="pen pen-left" aria-hidden="true"></span>
+        <div class="notebook notebook-pink"><span class="rings"></span><span class="sticker">♡</span><span class="rainbow">◠</span></div>
+        <div class="notebook notebook-mint"><span class="rings"></span><span class="crown">♛</span><span class="sticker">♡</span><span class="stars">✦ ✧ ✦</span></div>
+        <div class="notebook notebook-lilac"><span class="rings"></span><span class="sticker">♡</span><span class="star-sticker">★</span></div>
+        <span class="pen pen-right" aria-hidden="true"></span>
+        <span class="floating-heart heart-one" aria-hidden="true">♥</span>
+        <span class="floating-heart heart-two" aria-hidden="true">♡</span>
+      </div>
+
+      <div class="coming-label"><span>♥</span> PRÓXIMAMENTE <span>♥</span></div>
+    </section>
+
+    <section class="promises" aria-label="Nuestra marca">
+      <article class="promise"><span class="promise-icon pink-icon">♡</span><h2>Diseños originales</h2><p>Ideas llenas de color y personalidad</p></article>
+      <article class="promise"><span class="promise-icon lilac-icon">✿</span><h2>Hechas con cariño</h2><p>Detalles pensados para acompañarte</p></article>
+      <article class="promise"><span class="promise-icon yellow-icon">✦</span><h2>Muy pronto en Etsy</h2><p>Tu próxima agenda favorita te espera</p></article>
+    </section>
+
+    <div class="slogan"><span>✦</span><p>Tu creatividad merece un lugar especial <b>♡</b></p><span>✦</span></div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-sparkles" aria-hidden="true">✦　✧　♥　✧　✦</div>
+    <p class="footer-brand">VALENTINA CREATIVA</p>
+    <p>Agendas creativas para organizar tu vida con color.</p>
+  </footer>
+</div>
+
+<style>
+  .coming-soon { min-height:100vh; overflow:hidden; background:var(--paper); color:var(--ink); }
+  .topbar { height:5rem; display:flex; align-items:center; justify-content:space-between; padding:0 max(1.5rem,calc((100vw - 1120px)/2)); background:#fffafd; }
+  .brand { display:flex; align-items:center; gap:.7rem; color:var(--purple-deep); text-decoration:none; font-size:.9rem; font-weight:900; letter-spacing:.12em; }
+  .brand img { width:3.25rem; height:2.7rem; object-fit:contain; }
+  .top-heart { color:var(--pink-deep); font-size:2.8rem; line-height:1; }
+  .main-content { max-width:1120px; margin:auto; padding:2.5rem 1.5rem 3.5rem; }
+  .hero { position:relative; text-align:center; padding:1.5rem 0 0; isolation:isolate; }
+  .hero:before { content:""; position:absolute; z-index:-1; inset:0 -20vw 1rem; background:radial-gradient(ellipse at 50% 35%,#fff0f8 0 48%,transparent 75%); }
+  .wordmark { width:min(30rem,80%); height:auto; margin:0 auto 1.1rem; }
+  .eyebrow { display:table; margin:0 auto .8rem; padding:.35rem 1rem; border:1px solid #f4b7d1; border-radius:99px; background:#fff; color:#925b83; font-size:.76rem; font-weight:900; }
+  .eyebrow span { color:var(--pink-deep); margin-right:.35rem; }
+  h1 { margin:.3rem 0 .7rem; color:var(--purple-deep); font:900 clamp(2.5rem,6vw,4.7rem)/.98 var(--font-display); letter-spacing:-.035em; }
+  h1 em { color:var(--pink-deep); font-style:normal; }
+  .intro { max-width:42rem; margin:1rem auto 0; color:#634d75; font-size:clamp(1rem,2vw,1.3rem); font-weight:700; line-height:1.45; }
+  .spark,.doodle-heart { position:absolute; color:#ffca3b; font-size:2.6rem; }
+  .spark-one { top:13%; right:5%; }.spark-two { top:37%; left:5%; color:#b79af0; }.doodle-heart { top:17%; left:13%; color:var(--pink); font-size:3.2rem; transform:rotate(-15deg); }
+  .stationery { position:relative; width:min(48rem,100%); height:clamp(16rem,39vw,24rem); margin:1rem auto 0; }
+  .stationery:before { content:""; position:absolute; inset:15% 5% 0; border-radius:50%; background:radial-gradient(ellipse,#e9d8ff 0%,#f7e9ff 48%,transparent 72%); z-index:-1; }
+  .notebook { position:absolute; bottom:4%; width:31%; height:76%; border:6px solid white; border-radius:1.1rem; box-shadow:0 12px 24px #53376535; display:flex; align-items:center; justify-content:center; }
+  .notebook:after { content:""; position:absolute; inset:8%; border:2px dashed #ffffffb8; border-radius:.6rem; }
+  .notebook-pink { left:8%; background:#f78fba; transform:rotate(-11deg); }
+  .notebook-mint { z-index:2; left:34%; bottom:7%; width:33%; height:83%; background:#73d8c8; transform:rotate(1deg); }
+  .notebook-lilac { right:7%; background:#b99be9; transform:rotate(11deg); }
+  .rings { position:absolute; left:-.8rem; top:8%; bottom:8%; width:.65rem; background:repeating-linear-gradient(to bottom,#8c5a9a 0 4px,transparent 4px 17px); }
+  .sticker { z-index:1; display:grid; place-items:center; width:42%; aspect-ratio:1.5; border-radius:.7rem; background:#fff; color:var(--pink-deep); font-size:2.8rem; box-shadow:0 3px 8px #55365a20; }
+  .rainbow { position:absolute; bottom:12%; right:13%; color:#fff; font-size:4rem; transform:rotate(180deg); text-shadow:2px 2px #f4bf37,-2px -2px #7edaca; }
+  .crown { position:absolute; top:7%; right:12%; z-index:2; color:#ffd12f; font-size:3rem; text-shadow:1px 2px #75449b; }
+  .stars { position:absolute; bottom:12%; color:#e7fff9; font-size:1.6rem; letter-spacing:.5rem; }
+  .star-sticker { position:absolute; bottom:10%; right:13%; color:#ffd12f; font-size:3rem; -webkit-text-stroke:1px white; }
+  .pen { position:absolute; z-index:3; bottom:5%; width:1.2rem; height:46%; border:3px solid #fff; border-radius:99px; background:linear-gradient(to bottom,#73d8c8 0 24%,#fff 24% 85%,#75449b 85%); box-shadow:0 4px 8px #53376530; }
+  .pen-left { left:1%; transform:rotate(-23deg); }.pen-right { right:1%; background:linear-gradient(to bottom,#f47eae 0 24%,#fff 24% 85%,#75449b 85%); transform:rotate(23deg); }
+  .floating-heart { position:absolute; z-index:4; color:var(--pink-deep); font-size:2.6rem; }.heart-one { top:12%; right:3%; }.heart-two { bottom:16%; left:2%; color:var(--mint); }
+  .coming-label { position:relative; z-index:5; display:table; margin:-.5rem auto 0; padding:.75rem 2rem; border:3px solid #f7bd26; border-radius:99px; background:var(--yellow); color:var(--purple-deep); box-shadow:0 5px 0 #e9a91c; font:900 clamp(1.2rem,3vw,1.8rem) var(--font-display); transform:rotate(-1deg); }
+  .coming-label span { color:var(--pink-deep); margin:0 .45rem; }
+  .promises { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; margin:3rem auto 2.8rem; }
+  .promise { padding:1.3rem 1rem; text-align:center; background:#fff; border:1px solid #f1d8ec; border-radius:1.5rem; box-shadow:var(--shadow-card); }
+  .promise-icon { display:grid; place-items:center; width:3.5rem; height:3.5rem; margin:0 auto .55rem; border-radius:50%; font-size:2rem; font-weight:900; }
+  .pink-icon { background:#ffe0ef; color:var(--pink-deep); }.lilac-icon { background:#eee2ff; color:var(--purple); }.yellow-icon { background:#fff0c1; color:#d99400; }
+  .promise h2 { margin:.2rem 0; color:var(--purple-deep); font:800 1.25rem var(--font-display); }.promise p { margin:0; color:var(--muted); font-size:.8rem; }
+  .slogan { display:flex; align-items:center; justify-content:center; gap:1rem; padding:1.15rem 1.5rem; border:2px dashed #fff; outline:3px solid var(--pink); border-radius:1.5rem; background:var(--pink); color:white; box-shadow:0 8px 20px #e85c9b35; text-align:center; }
+  .slogan p { margin:0; font:italic 700 clamp(1.15rem,3vw,2rem) var(--font-display); }.slogan b { font-size:1.5em; }.slogan span { color:#ffe16b; font-size:1.5rem; }
+  .footer { position:relative; padding:2.5rem 1rem 2.8rem; background:var(--purple-deep); color:white; text-align:center; }
+  .footer:before { content:""; position:absolute; height:1rem; top:-.85rem; left:0; right:0; background:radial-gradient(circle at 1rem 1rem, var(--purple-deep) 1rem, transparent 1.05rem) repeat-x; background-size:2rem 1rem; }
+  .footer-sparkles { margin-bottom:.65rem; color:#f8cf43; font-size:1.35rem; }.footer-brand { margin:0; font-size:1.1rem; font-weight:900; letter-spacing:.2em; }.footer p:last-child { margin:.3rem 0 0; color:#f4eaff; }
+  @media(max-width:650px) { .topbar { height:4.2rem; padding-inline:1rem; }.brand { font-size:.72rem; }.brand img { width:2.7rem; }.main-content { padding:1.4rem 1rem 2.5rem; }.doodle-heart { left:0; top:10%; font-size:2rem; }.spark-one { right:0; top:10%; }.spark-two { left:0; top:42%; }.stationery { height:16rem; margin-top:1.5rem; }.notebook { border-width:4px; }.sticker { font-size:1.8rem; }.crown { font-size:2rem; }.promises { gap:.55rem; margin:2.4rem auto; }.promise { padding:.9rem .45rem; border-radius:1rem; }.promise-icon { width:2.7rem; height:2.7rem; font-size:1.6rem; }.promise h2 { font-size:.95rem; line-height:1.05; }.promise p { font-size:.68rem; line-height:1.3; margin-top:.3rem; }.slogan { gap:.5rem; padding:.8rem .55rem; }.slogan span { font-size:1rem; }.footer { padding:2rem 1rem; } }
+  @media(max-width:380px) { .stationery { height:13rem; }.notebook { border-width:3px; }.promises { grid-template-columns:1fr; max-width:20rem; }.promise { display:flex; align-items:center; gap:.8rem; text-align:left; }.promise-icon { flex:none; margin:0; }.promise p { display:none; } }
+  @media(prefers-reduced-motion:no-preference) { .coming-label { animation:float 3.5s ease-in-out infinite; } @keyframes float { 50% { transform:translateY(-5px) rotate(1deg); } } }
+</style>

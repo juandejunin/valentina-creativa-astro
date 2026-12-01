@@ -1,17 +1,20 @@
 ---
-import SiteLayout from "../layouts/SiteLayout.astro";
-import Hero from "../features/home/ui/Hero.astro";
-import CollectionSection from "../features/collection/ui/CollectionSection.astro";
-import BenefitsSection from "../features/benefits/ui/BenefitsSection.astro";
-import HowToBuySection from "../features/how-to-buy/ui/HowToBuySection.astro";
-import SocialSection from "../features/social/ui/SocialSection.astro";
-import StoreCta from "../features/call-to-action/ui/StoreCta.astro";
+import "../shared/styles/global.css";
+import ComingSoonPage from "../features/coming-soon/ui/ComingSoonPage.astro";
 ---
-<SiteLayout>
-  <Hero />
-  <CollectionSection />
-  <BenefitsSection />
-  <HowToBuySection />
-  <SocialSection />
-  <StoreCta />
-</SiteLayout>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Muy pronto podrás descubrir Valentina Creativa: agendas y planners llenos de color para organizar tus días con estilo." />
+    <meta name="theme-color" content="#fff0f7" />
+    <meta property="og:title" content="Valentina Creativa — Muy pronto" />
+    <meta property="og:description" content="Agendas creativas para organizar tu vida con color. Estamos preparando algo bonito." />
+    <meta property="og:type" content="website" />
+    <title>Valentina Creativa — Muy pronto</title>
+  </head>
+  <body>
+    <ComingSoonPage />
+  </body>
+</html>
